@@ -373,7 +373,7 @@ print(result["bridge"]["urdf"])
 
 ## 下流：twin-pipeline
 
-[twin-pipeline](https://github.com/yunylll/twin-pipeline)（公開予定）はこのワークフローの下流部分です。本ツールがエクスポートした URDF パッケージを MuJoCo モデルに変換し、スモークチェックを実行してレポートを作成します。本ツールは `scripts\tool_service.py` の Python API（`check_configuration`、`export_urdf`、`start_export`、`wait_job`）とコマンドライン `validate-config --model` から呼び出されます。このリポジトリは CAD 側、つまり SolidWorks から検証済みの URDF までを担当します。
+[twin-pipeline](https://github.com/yunylll/twin-pipeline) はこのワークフローの下流部分です。本ツールがエクスポートした URDF パッケージを MuJoCo モデルに変換し、スモークチェックを実行してレポートを作成します。本ツールは `scripts\tool_service.py` の Python API（`check_configuration`、`export_urdf`、`start_export`、`wait_job`）とコマンドライン `validate-config --model` から呼び出されます。このリポジトリは CAD 側、つまり SolidWorks から検証済みの URDF までを担当します。
 
 ## 出典とライセンス
 

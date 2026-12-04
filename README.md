@@ -373,7 +373,7 @@ The tests marked "no" need neither SolidWorks nor a build; GitHub Actions runs t
 
 ## Downstream: twin-pipeline
 
-[twin-pipeline](https://github.com/yunylll/twin-pipeline) (to be published) is the downstream half of the workflow: it takes the URDF package this tool exports, converts it to a MuJoCo model, runs smoke checks and writes a report. It drives this tool through the Python API in `scripts\tool_service.py` (`check_configuration`, `export_urdf`, `start_export`, `wait_job`) and the command line `validate-config --model`. This repository stays the CAD half: SolidWorks to a validated URDF.
+[twin-pipeline](https://github.com/yunylll/twin-pipeline) is the downstream half of the workflow: it takes the URDF package this tool exports, converts it to a MuJoCo model, runs smoke checks and writes a report. It drives this tool through the Python API in `scripts\tool_service.py` (`check_configuration`, `export_urdf`, `start_export`, `wait_job`) and the command line `validate-config --model`. This repository stays the CAD half: SolidWorks to a validated URDF.
 
 ## Provenance and license
 
