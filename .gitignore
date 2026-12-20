@@ -23,3 +23,6 @@ validation/*
 examples/robot-configuration-template.json
 mcp-connection.json
 validation/pending-preference-restore/
+
+# Robot renders of docs/promo/build.py; only the finished images in docs/images are kept.
+docs/promo/renders/

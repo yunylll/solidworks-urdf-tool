@@ -1,5 +1,7 @@
 # SolidWorks URDF 2026 Tool
 
+![The Solo12 quadruped and a 3-DOF arm, rendered from URDF packages exported with this tool](docs/images/hero.png)
+
 **English** | [简体中文](README.zh-CN.md) | [日本語](README.ja.md)
 
 Exports SolidWorks 2026 assemblies and parts to ready-to-use, independently validated ROS URDF packages, driving SolidWorks in the background. The tool runs from the command line, Python or MCP. Every CAD operation happens in a hidden private SolidWorks session on a copy of the source model; no legacy add-in wizard, mouse or computer-use is involved.
@@ -380,4 +382,5 @@ The tests marked "no" need neither SolidWorks nor a build; GitHub Actions runs t
 - Upstream source snapshot: ros/solidworks_urdf_exporter `882169e28952f0d17c87d7eab98826454421aabf` (MIT). `build\core-source-manifest.json` records the hash of every upstream file and whether it was adapted; the generated source can be reviewed in `build\core-source`, and the adaptation rules are in `scripts\prepare-core.py`.
 - solidworks_urdf_exporter2 in `vendor` is kept for reference only and is not used for exports. The upstream license is kept in `vendor` and copied as `SW2URDF-LICENSE.txt` with every local build.
 - This tool is MIT licensed, see [LICENSE](LICENSE); the upstream license is in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES).
+- The banner, social card and posters in `docs/images` show URDF packages exported with this tool: the Solo12 quadruped of the [Open Dynamic Robot Initiative](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) (`mechanics/quadruped_robot_12dof_v1.1`, BSD-3-Clause, notice in [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)) and the `3_DOF_ARM` example of ros/solidworks_urdf_exporter. [docs/promo/build.py](docs/promo/build.py) renders them from the exports and lays them out with [docs/promo/promo.html](docs/promo/promo.html); the figures on the posters come from one export of Solo12.
 - SolidWorks is a trademark of Dassault Systèmes. Running and building the tool requires a licensed SolidWorks 2026 installation; its API DLLs are not redistributed here.

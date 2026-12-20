@@ -1,5 +1,7 @@
 # SolidWorks URDF 2026 Tool
 
+![用本工具导出的 URDF 包渲染的 Solo12 四足机器人和三自由度机械臂](docs/images/hero.png)
+
 [English](README.md) | **简体中文** | [日本語](README.ja.md)
 
 在后台调用 SolidWorks 2026，把装配体或零件导出为可直接使用、并经过独立校验的 ROS URDF 包。工具可以通过命令行、Python 或 MCP 使用，所有 CAD 操作都在隐藏的私有 SolidWorks 会话里、对源模型的副本进行；不需要旧插件向导，也不需要鼠标或 computer-use。
@@ -380,4 +382,5 @@ print(result["bridge"]["urdf"])
 - 上游源码快照：ros/solidworks_urdf_exporter `882169e28952f0d17c87d7eab98826454421aabf`（MIT）。`build\core-source-manifest.json` 记录每个上游文件的哈希和是否经过适配，`build\core-source` 中可以审查生成后的源码，适配规则在 `scripts\prepare-core.py`。
 - `vendor` 中保留的 solidworks_urdf_exporter2 仅供参考，本工具不用它导出。上游许可证保留在 `vendor` 中，并随本地构建复制为 `SW2URDF-LICENSE.txt`。
 - 本工具使用 MIT 许可证，见 [LICENSE](LICENSE)；上游许可证见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)。
+- `docs/images` 中的横幅、社交卡片和海报展示的是用本工具导出的 URDF 包：[Open Dynamic Robot Initiative](https://github.com/open-dynamic-robot-initiative/open_robot_actuator_hardware) 的四足机器人 Solo12（`mechanics/quadruped_robot_12dof_v1.1`，BSD-3-Clause，声明见 [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES)）和 ros/solidworks_urdf_exporter 的示例 `3_DOF_ARM`。[docs/promo/build.py](docs/promo/build.py) 从导出结果渲染，再用 [docs/promo/promo.html](docs/promo/promo.html) 排版；海报上的数字来自 Solo12 的一次导出。
 - SolidWorks 是达索系统的商标。运行和构建本工具需要已获许可的 SolidWorks 2026；本仓库不再分发其 API DLL。

@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  宣传图的排版页。机器人图由 build.py 从本工具导出的 URDF 渲染到 renders/，这个页面只负责排版。
+  build.py 用无头 Edge 按下列尺寸截图到 docs/images/：
+    promo.html?card=hero                 2400 × 1080
+    promo.html?card=social               1280 × 640
+    promo.html?card=poster&lang=zh       1536 × 2048（lang 可为 en、zh、ja）
+  数字取自 Solo12 的一次实际导出（validation/jobs/ 里的 result.json），改模型时要一起改。
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>promo</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        --ink: #10263d;
+        --ground: #dde6ef;
+        --accent: #f08a3c;
+        position: relative;
+        overflow: hidden;
+        background: var(--ground);
+        color: var(--ink);
+        font-family: "Noto Sans SC", sans-serif;
+      }
+      :lang(ja) body { font-family: "Noto Sans JP", sans-serif; }
+      img, h1, p, ol, ul, .chip { position: absolute; }
+      h1 { font-weight: 900; letter-spacing: -0.03em; line-height: 1; white-space: pre; }
+      .chip {
+        display: flex; align-items: center; gap: 0.5em; font-weight: 700; white-space: nowrap;
+        font-family: Consolas, "Noto Sans SC", monospace;
+      }
+      .chip b { padding: 0.18em 0.55em; border-radius: 0.3em; background: var(--ink); color: #fff; font-weight: 700; }
+      .chip b.out { background: var(--accent); color: var(--ink); }
+      .chip i { font-style: normal; color: var(--accent); font-weight: 900; }
+
+      .hero { width: 2400px; height: 1080px; }
+      .hero h1 { left: 96px; top: 84px; font-size: 212px; }
+      .hero .chip { left: 104px; top: 340px; font-size: 54px; }
+      .hero .main { right: 40px; top: 410px; height: 700px; }
+      .hero .second { left: 500px; bottom: 30px; height: 620px; }
+
+      .social { width: 1280px; height: 640px; }
+      .social h1 { left: 56px; top: 50px; font-size: 104px; }
+      .social .lead { left: 60px; top: 196px; width: 520px; font-size: 32px; line-height: 1.35; font-weight: 500; }
+      .social .chip { left: 60px; bottom: 60px; font-size: 30px; }
+      .social .main { right: 24px; bottom: 24px; width: 720px; }
+
+      .poster { width: 1536px; height: 2048px; }
+      .poster h1 { left: 92px; top: 112px; font-size: 132px; line-height: 1.14; }
+      .poster:lang(en) h1 { top: 112px; font-size: 118px; }
+      .poster .lead { left: 98px; top: 470px; font-size: 38px; line-height: 1.55; font-weight: 500; white-space: pre; }
+      .poster ul { left: 98px; top: 690px; list-style: none; font-size: 36px; font-weight: 700; line-height: 1.9; }
+      .poster ul li::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.6em; border-radius: 50%; background: var(--accent); vertical-align: 0.08em; }
+      .poster .main { right: 50px; top: 770px; width: 820px; }
+      .poster .second { left: 96px; top: 1010px; height: 470px; }
+      .poster .credit { right: 98px; top: 1418px; font-size: 24px; opacity: 0.75; text-align: right; white-space: pre; }
+      .poster ol {
+        left: 0; right: 0; bottom: 0; height: 540px; padding: 150px 70px 0; list-style: none;
+        display: flex; justify-content: space-between; background: var(--ink); color: #fff;
+      }
+      .poster ol li { width: 216px; text-align: center; font-size: 30px; font-weight: 700; }
+      .poster ol li span {
+        display: flex; align-items: center; justify-content: center; height: 216px; margin-bottom: 18px;
+        padding: 14px; border-radius: 22px; background: var(--ground);
+      }
+      .poster ol li img { position: static; max-width: 100%; max-height: 100%; }
+      .poster .note { left: 98px; bottom: 446px; color: #fff; font-size: 34px; font-weight: 500; }
+      .poster .url { left: 98px; bottom: 52px; color: #fff; font-size: 38px; font-weight: 700; }
+      .poster .license { right: 98px; bottom: 56px; color: #fff; font-size: 30px; }
+    </style>
+  </head>
+  <body>
+    <script>
+      const query = new URLSearchParams(location.search);
+      const card = query.get('card') ?? 'hero';
+      const lang = query.get('lang') ?? 'en';
+      const NAME = 'solidworks-urdf-tool';
+      const URL_TEXT = 'github.com/yunylll/solidworks-urdf-tool';
+      const POSES = ['zero', 'crouch', 'splay', 'trot', 'sit', 'bow'];
+      const TEXT = {
+        en: {
+          title: 'SolidWorks assemblies\nto validated URDF',
+          lead: 'Runs SolidWorks hidden in the background\non a copy of your model, from the command\nline, Python or MCP.',
+          facts: ['17 Links, 16 joints', 'Mass, inertia and meshes checked', '88 source files left unchanged', 'Exported in 5 min 17 s'],
+          credit: 'Solo12 quadruped, Open Dynamic Robot Initiative (BSD-3-Clause)\n3-DOF arm, ros/solidworks_urdf_exporter examples (MIT)',
+          note: 'One exported URDF; only the joint angles change.',
+          poses: ['zero pose', 'crouch', 'legs out', 'trot', 'sit', 'bow'],
+          license: 'MIT · needs SolidWorks 2026',
+        },
+        zh: {
+          title: 'SolidWorks 装配体\n导出为校验过的 URDF',
+          lead: '在后台隐藏运行 SolidWorks，只处理模型的副本。\n命令行、Python、MCP 都能调用。',
+          facts: ['17 个 Link，16 个关节', '质量、惯量、网格逐项校验', '88 个源文件保持不变', '导出用时 5 分 17 秒'],
+          credit: '四足机器人 Solo12，Open Dynamic Robot Initiative（BSD-3-Clause）\n三自由度机械臂，ros/solidworks_urdf_exporter 示例（MIT）',
+          note: '下面这排是同一份导出的 URDF，只改了关节角度',
+          poses: ['零位', '蹲下', '外展', '小跑', '坐下', '前俯'],
+          license: 'MIT 许可开源 · 需要 SolidWorks 2026',
+        },
+        ja: {
+          title: 'SolidWorks から\n検証済みの URDF へ',
+          lead: 'SolidWorks を非表示のままバックグラウンドで動かし、\nモデルのコピーだけを扱います。\nコマンドライン、Python、MCP から使えます。',
+          facts: ['Link 17 個、ジョイント 16 個', '質量・慣性・メッシュを検証', 'ソースファイル 88 個は変更なし', 'エクスポート所要時間 5 分 17 秒'],
+          credit: '四足ロボット Solo12、Open Dynamic Robot Initiative（BSD-3-Clause）\n3 自由度アーム、ros/solidworks_urdf_exporter のサンプル（MIT）',
+          note: '下の図は同じ URDF で、関節角度だけを変えています',
+          poses: ['ゼロ姿勢', 'しゃがむ', '脚を開く', 'トロット', 'お座り', '前かがみ'],
+          license: 'MIT · SolidWorks 2026 が必要',
+        },
+      }[lang];
+
+      function add(tag, className, content, parent = document.body) {
+        const element = document.createElement(tag);
+        element.className = className;
+        if (tag === 'img') element.src = `renders/${content}.png`;
+        else element.textContent = content;
+        parent.append(element);
+        return element;
+      }
+      function chip(parent = document.body) {
+        const element = add('div', 'chip', '', parent);
+        element.innerHTML = '<b>.SLDASM</b><i>→</i><b class="out">.urdf</b>';
+      }
+
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.body.className = card;
+      if (card === 'hero') {
+        add('img', 'second', 'arm-reach');
+        add('img', 'main', 'solo12-side');
+        add('h1', '', NAME);
+        chip();
+      } else if (card === 'social') {
+        add('img', 'main', 'solo12-side');
+        add('h1', '', NAME);
+        add('p', 'lead', 'SolidWorks assemblies to validated ROS URDF, with SolidWorks running hidden in the background');
+        chip();
+      } else {
+        add('img', 'second', 'arm-lift');
+        add('img', 'main', 'solo12-hero');
+        add('h1', '', TEXT.title);
+        add('p', 'lead', TEXT.lead);
+        const facts = add('ul', '', '');
+        for (const fact of TEXT.facts) add('li', '', fact, facts);
+        add('p', 'credit', TEXT.credit);
+        const list = add('ol', '', '');
+        POSES.forEach((pose, index) => {
+          const item = add('li', '', '', list);
+          add('img', '', `pose-${pose}`, add('span', '', '', item));
+          item.append(TEXT.poses[index]);
+        });
+        add('p', 'note', TEXT.note);
+        add('p', 'url', URL_TEXT);
+        add('p', 'license', TEXT.license);
+      }
+    </script>
+  </body>
+</html>

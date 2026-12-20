@@ -52,7 +52,10 @@ def _simplify(vertices, faces, cell):
 
 
 def _rasterize(points, triangles, shade, ids, width, height):
-    """Z-buffer render: points are (u, v, depth) in pixels, larger depth is nearer the camera."""
+    """Z-buffer render: points are (u, v, depth) in pixels, larger depth is nearer the camera.
+
+    Returns the shade, the id and the depth of each pixel (-inf where nothing is drawn).
+    """
     depth = np.full(width * height, -np.inf)
     color = np.zeros(width * height)
     owner = np.full(width * height, -1)
@@ -88,7 +91,7 @@ def _rasterize(points, triangles, shade, ids, width, height):
     u, v = centre[:, 0].astype(np.int64), centre[:, 1].astype(np.int64)
     keep = (u >= 0) & (u < width) & (v >= 0) & (v < height)
     _merge(depth, color, owner, v[keep] * width + u[keep], centre[keep, 2], shade[keep], ids[keep])
-    return color.reshape(height, width), owner.reshape(height, width)
+    return color.reshape(height, width), owner.reshape(height, width), depth.reshape(height, width)
 
 
 def _merge(depth, color, owner, pixel, z, shade, ids):
@@ -144,7 +147,7 @@ def render(urdf_path: str | Path, output_dir: str | Path) -> dict:
             all_shade.append(0.35 + 0.65 * facing)
             all_ids.append(np.full(len(faces), index))
             offset += len(vertices)
-        shade, owner = _rasterize(np.vstack(all_points), np.vstack(all_triangles), np.concatenate(all_shade), np.concatenate(all_ids), width, height)
+        shade, owner, _ = _rasterize(np.vstack(all_points), np.vstack(all_triangles), np.concatenate(all_shade), np.concatenate(all_ids), width, height)
         picture = np.ones((height, width, 3))
         filled = owner >= 0
         picture[filled] = colors[owner[filled]] * shade[filled, None]
